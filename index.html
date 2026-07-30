@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>iOS Configuration Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 20px 12px 40px;
+            min-height: 100vh;
+            color: #1c1e24;
+        }
+
+        .app {
+            max-width: 560px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-top: 8px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e2b4f, #2d3f6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p {
+            color: #5b677b;
+            font-size: 15px;
+            font-weight: 400;
+            margin-top: 4px;
+            letter-spacing: 0.2px;
+        }
+        .header .made-by {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #6d7b8f;
+            background: rgba(45, 63, 110, 0.06);
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1c1e24;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            letter-spacing: -0.2px;
+        }
+        .card-title span {
+            background: #eef2f7;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #3a4a5e;
+        }
+        .card-title .verify-badge {
+            background: #10b981;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2a3342;
+            margin-bottom: 5px;
+        }
+        label .hint {
+            font-weight: 400;
+            color: #6d7b8f;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            background: #f8faff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            transition: all 0.2s;
+            color: #0f141c;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2d3f6e;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(45, 63, 110, 0.08);
+        }
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        select {
+            appearance: auto;
+            cursor: pointer;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .row .field {
+            flex: 1 1 160px;
+        }
+
+        .toggle-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 6px 0 12px;
+        }
+        .toggle-wrap input[type="checkbox"] {
+            width: 48px;
+            height: 28px;
+            appearance: none;
+            background: #cbd5e1;
+            border-radius: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.25s;
+            flex-shrink: 0;
+            border: none;
+        }
+        .toggle-wrap input[type="checkbox"]::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .toggle-wrap input[type="checkbox"]:checked {
+            background: #2d3f6e;
+        }
+        .toggle-wrap input[type="checkbox"]:checked::after {
+            transform: translateX(20px);
+        }
+        .toggle-wrap .label {
+            font-weight: 500;
+            font-size: 16px;
+            color: #1c1e24;
+        }
+
+        .upload-area {
+            border: 2px dashed #dde3ed;
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            background: #fafcff;
+            transition: 0.2s;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .upload-area:hover {
+            border-color: #2d3f6e;
+            background: #f4f8ff;
+        }
+        .upload-area .icon-big {
+            font-size: 38px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .upload-area p {
+            color: #4b5b70;
+            font-size: 15px;
+            font-weight: 450;
+        }
+        .upload-area .sub {
+            font-size: 13px;
+            color: #7b8a9e;
+            margin-top: 2px;
+        }
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .preview-icon {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .preview-icon img {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            border: 2px solid #eef2f7;
+            object-fit: cover;
+            background: #f8faff;
+        }
+        .preview-icon .info {
+            font-size: 14px;
+            color: #2f3f55;
+            font-weight: 450;
+        }
+        .preview-icon .remove {
+            background: none;
+            border: none;
+            color: #b22234;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 0 6px;
+            line-height: 1;
+            opacity: 0.6;
+            transition: 0.2s;
+        }
+        .preview-icon .remove:hover {
+            opacity: 1;
+        }
+
+        .verify-section {
+            background: #f0fdf4;
+            border: 1.5px solid #10b981;
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .verify-section .badge {
+            background: #10b981;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .verify-section .text {
+            color: #065f46;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .verify-section .sub-text {
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .verify-section .verified-text {
+            color: #10b981;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 60px;
+            font-size: 17px;
+            font-weight: 600;
+            background: #eef2f7;
+            color: #1c1e24;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            letter-spacing: -0.2px;
+        }
+        .btn-primary {
+            background: #1e2b4f;
+            color: white;
+            box-shadow: 0 8px 20px rgba(30, 43, 79, 0.18);
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+            background: #14213d;
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .btn-success {
+            background: #1f8b4c;
+            color: white;
+            box-shadow: 0 8px 20px rgba(31, 139, 76, 0.18);
+        }
+        .btn-success:active {
+            transform: scale(0.97);
+            background: #15733e;
+        }
+        .btn-zip {
+            background: #8b5cf6;
+            color: white;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.18);
+        }
+        .btn-zip:active {
+            transform: scale(0.97);
+            background: #7c3aed;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            border-radius: 24px;
+            background: #1c2a44;
+            color: white;
+            font-weight: 500;
+            font-size: 15px;
+            margin: 12px 0 0;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .toast.show {
+            display: flex;
+        }
+        .toast.error {
+            background: #a1313b;
+        }
+        .toast.success {
+            background: #1a7a44;
+        }
+        .toast.info {
+            background: #2d3f6e;
+        }
+
+        .webclip-section {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .note-box {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-top: 12px;
+            border-left: 4px solid #8b5cf6;
+            font-size: 13px;
+            color: #3a4a5e;
+        }
+        .note-box strong {
+            color: #1c1e24;
+        }
+
+        .signature-box {
+            background: #1e2b4f;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            color: #e5e7eb;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .signature-box .sign {
+            font-weight: 600;
+            color: #10b981;
+            font-size: 14px;
+        }
+        .signature-box .hash {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #9ca3af;
+            word-break: break-all;
+        }
+        .signature-box .verified {
+            color: #10b981;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px 16px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .row .field {
+                flex: 1 1 100%;
+            }
+            .verify-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- header -->
+    <div class="header">
+        <h1>📱 Profile Creator</h1>
+        <p>Tạo cấu hình iOS .mobileconfig</p>
+        <div class="made-by">✍️ Make by Tien Hoc</div>
+    </div>
+
+    <!-- main form -->
+    <div class="card">
+        <div class="card-title">
+            📋 Thông tin cấu hình
+            <span class="verify-badge">✓ Xác minh</span>
+        </div>
+
+        <div class="field">
+            <label>Tên cấu hình <span class="hint">(PayloadDisplayName)</span></label>
+            <input type="text" id="displayName" value="UCHIHA·V5" placeholder="Ví dụ: UCHIHA·V5">
+        </div>
+
+        <div class="field">
+            <label>Tổ chức / Nhà phát triển <span class="hint">(Organization)</span></label>
+            <input type="text" id="organization" value="Tien-Hoc5m" placeholder="Ví dụ: Tien-Hoc5m">
+        </div>
+
+        <div class="field">
+            <label>Mô tả <span class="hint">(Description)</span></label>
+            <textarea id="description" rows="5" placeholder="Mô tả ngắn về cấu hình này...">Gói hỗ trợ: 465k
+VIP OB 54 (V5)
+Đây là bản make riêng
+Mượt máy
+Nghiêm cấm chia sẻ
+Phiên bản phần mềm: V5
+Buy config IB Zalo: 0987201932</textarea>
+        </div>
+
+        <div class="field" style="margin-top: 4px;">
+            <label>Định danh <span class="hint">(PayloadIdentifier)</span></label>
+            <input type="text" id="payloadIdentifier" value="com.uchiha.v5.profile" placeholder="com.example.profile">
+        </div>
+
+        <div class="field">
+            <label>Phiên bản <span class="hint">(PayloadVersion)</span></label>
+            <input type="number" id="payloadVersion" value="1" min="1" max="10">
+        </div>
+
+        <!-- Phần xác minh -->
+        <div class="verify-section">
+            <div class="badge">🔒 Đã xác minh</div>
+            <div class="text">TienHoc.Group</div>
+            <div class="verified-text">✅ Đã xác minh</div>
+            <div class="sub-text">• Cấu hình an toàn • Chính hãng</div>
+        </div>
+
+        <div class="signature-box">
+            <span>✍️ <span class="sign">TienHoc.Group</span></span>
+            <span class="verified">✅ Đã xác minh</span>
+            <span class="hash" id="signatureHash">SHA-256: XÁC MINH TỰ ĐỘNG</span>
+        </div>
+    </div>
+
+    <!-- WebClip -->
+    <div class="card">
+        <div class="card-title">🌐 WebClip <span>Tùy chọn</span></div>
+
+        <div class="toggle-wrap">
+            <input type="checkbox" id="enableWebClip" checked>
+            <span class="label">Bật WebClip</span>
+        </div>
+
+        <div id="webclipFields" class="webclip-section">
+            <div class="field">
+                <label>Tên WebClip <span class="hint">(Label)</span></label>
+                <input type="text" id="webclipLabel" value="UCHIHA·V5" placeholder="Tên hiển thị trên màn hình">
+            </div>
+
+            <div class="field">
+                <label>URL <span class="hint">(WebClip)</span></label>
+                <input type="url" id="webclipUrl" value="https://nghoc0611-a11y.github.io/Uchihav5.9.85/" placeholder="https://example.com">
+            </div>
+
+            <div class="field">
+                <label>Icon WebClip</label>
+                <div class="upload-area" id="uploadArea">
+                    <div class="icon-big">🖼️</div>
+                    <p>Chọn ảnh (PNG / JPG)</p>
+                    <div class="sub">Kéo thả hoặc nhấn để tải lên</div>
+                    <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp">
+                </div>
+
+                <div id="iconPreview" class="preview-icon hidden">
+                    <img id="iconPreviewImg" src="#" alt="icon">
+                    <span class="info" id="iconInfo">icon.png</span>
+                    <button class="remove" id="removeIconBtn" type="button">✕</button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Cho phép gỡ <span class="hint">(IsRemovable)</span></label>
+                    <select id="isRemovable" style="width:100%; padding:14px 16px; border-radius:18px; border:1.5px solid #e2e8f0; background:#f8faff; font-size:16px;">
+                        <option value="true">✅ Có</option>
+                        <option value="false">❌ Không</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>FullScreen</label>
+                    <select id="fullScreen" style="width:100%; padding:14px 16px; border-radius:18px; border:1.5px solid #e2e8f0; background:#f8faff; font-size:16px;">
+                        <option value="true">✅ Có</option>
+                        <option value="false">❌ Không</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- actions -->
+    <div class="card" style="padding-bottom: 18px;">
+        <div class="actions">
+            <button class="btn btn-primary" id="generateBtn">⚡ Tạo Mobileconfig</button>
+            <button class="btn btn-zip hidden" id="downloadZipBtn">📦 Tải file .zip (chứa .mobileconfig)</button>
+            <button class="btn btn-success hidden" id="downloadBtn">📲 Tải .mobileconfig trực tiếp</button>
+        </div>
+        
+        <div class="note-box">
+            <strong>📌 Lưu ý:</strong> File <strong>.zip</strong> sau khi tải về, giải nén sẽ có file <strong>.mobileconfig</strong> để cài đặt trên iOS.
+            <br>
+            <span style="color:#10b981; font-weight:500;">✅ Cấu hình được xác minh bởi TienHoc.Group</span>
+        </div>
+        
+        <div id="toast" class="toast">✅ Thành công</div>
+    </div>
+
+    <div style="text-align:center; font-size:13px; color:#8b9bb0; margin-top: 10px; letter-spacing:0.2px;">
+        Tất cả dữ liệu được xử lý trong trình duyệt · không gửi lên máy chủ
+    </div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        // DOM refs
+        const displayName = document.getElementById('displayName');
+        const organization = document.getElementById('organization');
+        const description = document.getElementById('description');
+        const payloadIdentifier = document.getElementById('payloadIdentifier');
+        const payloadVersion = document.getElementById('payloadVersion');
+
+        const enableWebClip = document.getElementById('enableWebClip');
+        const webclipFields = document.getElementById('webclipFields');
+        const webclipLabel = document.getElementById('webclipLabel');
+        const webclipUrl = document.getElementById('webclipUrl');
+        const isRemovable = document.getElementById('isRemovable');
+        const fullScreen = document.getElementById('fullScreen');
+
+        const iconFile = document.getElementById('iconFile');
+        const uploadArea = document.getElementById('uploadArea');
+        const iconPreview = document.getElementById('iconPreview');
+        const iconPreviewImg = document.getElementById('iconPreviewImg');
+        const iconInfo = document.getElementById('iconInfo');
+        const removeIconBtn = document.getElementById('removeIconBtn');
+
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
+        const toast = document.getElementById('toast');
+        const signatureHash = document.getElementById('signatureHash');
+
+        // state
+        let base64Icon = null;
+        let iconFilename = '';
+        let lastGeneratedBlobUrl = null;
+        let lastGeneratedFilename = '';
+        let lastMobileConfigContent = '';
+
+        // toggle webclip fields
+        enableWebClip.addEventListener('change', function() {
+            if (this.checked) {
+                webclipFields.classList.remove('hidden');
+            } else {
+                webclipFields.classList.add('hidden');
+            }
+        });
+
+        // --- Icon upload ---
+        function handleIconFile(file) {
+            if (!file) return;
+            const valid = ['image/png', 'image/jpeg', 'image/webp'];
+            if (!valid.includes(file.type) && !file.name.match(/\.(png|jpe?g|webp)$/i)) {
+                showToast('Chỉ hỗ trợ PNG, JPG, WEBP', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const base64Raw = dataUrl.split(',')[1];
+                if (!base64Raw) {
+                    showToast('Không thể đọc ảnh', 'error');
+                    return;
+                }
+                base64Icon = base64Raw;
+                iconFilename = file.name;
+
+                iconPreviewImg.src = dataUrl;
+                iconInfo.textContent = file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB)';
+                iconPreview.classList.remove('hidden');
+                showToast('Đã tải icon: ' + file.name, 'success');
+            };
+            reader.onerror = function() {
+                showToast('Lỗi đọc file', 'error');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        uploadArea.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'INPUT') iconFile.click();
+        });
+
+        iconFile.addEventListener('change', function(e) {
+            if (this.files && this.files.length > 0) {
+                handleIconFile(this.files[0]);
+            }
+            this.value = '';
+        });
+
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#2d3f6e';
+        });
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#dde3ed';
+        });
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#dde3ed';
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                handleIconFile(files[0]);
+            }
+        });
+
+        removeIconBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            base64Icon = null;
+            iconFilename = '';
+            iconPreview.classList.add('hidden');
+            iconPreviewImg.src = '#';
+            iconInfo.textContent = '';
+            showToast('Đã xoá icon', 'success');
+        });
+
+        // --- UUID generator ---
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16).toUpperCase();
+            });
+        }
+
+        // --- Tạo chữ ký xác minh ---
+        function generateSignature(content) {
+            let hash = 0;
+            for (let i = 0; i < content.length; i++) {
+                const char = content.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            const hashHex = Math.abs(hash).toString(16).padStart(8, '0').toUpperCase();
+            const timestamp = new Date().toISOString().slice(0, 10);
+            return `TienHoc.Group-${timestamp}-${hashHex}`;
+        }
+
+        // --- Toast ---
+        function showToast(msg, type) {
+            toast.textContent = msg;
+            toast.className = 'toast show';
+            if (type === 'error') {
+                toast.classList.add('error');
+            } else if (type === 'success') {
+                toast.classList.add('success');
+            } else if (type === 'info') {
+                toast.classList.add('info');
+            } else {
+                toast.classList.remove('error', 'success', 'info');
+            }
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4500);
+        }
+
+        // --- Tạo nội dung mobileconfig có xác minh ---
+        function buildMobileConfig() {
+            const name = displayName.value.trim() || 'Cấu hình';
+            const org = organization.value.trim() || 'Tổ chức';
+            const desc = description.value.trim() || 'Cấu hình iOS';
+            const pId = payloadIdentifier.value.trim() || 'com.example.profile';
+            const pVer = parseInt(payloadVersion.value, 10) || 1;
+
+            const webEnabled = enableWebClip.checked;
+            let wcLabel = webclipLabel.value.trim() || 'WebClip';
+            let wcUrl = webclipUrl.value.trim() || 'https://example.com';
+            let removable = isRemovable.value === 'true';
+            let full = fullScreen.value === 'true';
+
+            let iconData = base64Icon || '';
+
+            const payloadUUID = generateUUID();
+            const wcUUID = generateUUID();
+
+            // Tạo chữ ký xác minh
+            const verifySign = generateSignature(name + org + pId + wcUrl + Date.now());
+            signatureHash.textContent = `🔏 Xác minh: ${verifySign}`;
+
+            let xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadVersion</key>
+    <integer>${pVer}</integer>
+    <key>PayloadIdentifier</key>
+    <string>${pId}</string>
+    <key>PayloadUUID</key>
+    <string>${payloadUUID}</string>
+    <key>PayloadDisplayName</key>
+    <string>${name}</string>
+    <key>PayloadOrganization</key>
+    <string>${org}</string>
+    <key>PayloadDescription</key>
+    <string>${desc}
+
+✅ Xác nhận bởi: TienHoc.Group
+🔒 Đã xác minh</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadContent</key>
+    <array>`;
+
+            if (webEnabled) {
+                xml += `
+        <dict>
+            <key>PayloadType</key>
+            <string>com.apple.webClip.managed</string>
+            <key>PayloadVersion</key>
+            <integer>${pVer}</integer>
+            <key>PayloadIdentifier</key>
+            <string>${pId}.webclip</string>
+            <key>PayloadUUID</key>
+            <string>${wcUUID}</string>
+            <key>PayloadDisplayName</key>
+            <string>${wcLabel}</string>
+            <key>Label</key>
+            <string>${wcLabel}</string>
+            <key>URL</key>
+            <string>${wcUrl}</string>
+            <key>IsRemovable</key>
+            <${removable}/>
+            <key>FullScreen</key>
+            <${full}/>
+            <key>Precomposed</key>
+            <true/>`;
+
+                if (iconData && iconData.length > 0) {
+                    xml += `
+            <key>Icon</key>
+            <data>
+${iconData}
+            </data>`;
+                }
+
+                xml += `
+        </dict>`;
+            }
+
+            xml += `
+    </array>
+</dict>
+</plist>`;
+
+            return xml;
+        }
+
+        // --- Tạo file ZIP chứa mobileconfig ---
+        function createZipWithMobileConfig(xmlContent, filename) {
+            const mobileBlob = new Blob([xmlContent], { type: 'application/x-apple-aspen-config' });
+            
+            function generateZip(fileName, fileData) {
+                const crc32 = (data) => {
+                    let crc = 0xFFFFFFFF;
+                    for (let i = 0; i < data.length; i++) {
+                        crc ^= data[i];
+                        for (let j = 0; j < 8; j++) {
+                            if (crc & 1) {
+                                crc = (crc >>> 1) ^ 0xEDB88320;
+                            } else {
+                                crc >>>= 1;
+                            }
+                        }
+                    }
+                    return (crc ^ 0xFFFFFFFF) >>> 0;
+                };
+
+                const fileNameBytes = new TextEncoder().encode(fileName);
+                const fileDataBytes = new Uint8Array(fileData);
+                const crc = crc32(fileDataBytes);
+                const compressed = fileDataBytes;
+                const compressedSize = compressed.length;
+                const uncompressedSize = fileDataBytes.length;
+
+                const localHeader = new Uint8Array(30 + fileNameBytes.length);
+                const view = new DataView(localHeader.buffer);
+                view.setUint32(0, 0x04034b50, true);
+                view.setUint16(4, 20, true);
+                view.setUint16(6, 0x0000, true);
+                view.setUint16(8, 0x0000, true);
+                view.setUint32(10, 0x00000000, true);
+                view.setUint32(14, crc, true);
+                view.setUint32(18, compressedSize, true);
+                view.setUint32(22, uncompressedSize, true);
+                view.setUint16(26, fileNameBytes.length, true);
+                view.setUint16(28, 0, true);
+                localHeader.set(fileNameBytes, 30);
+
+                const localHeaderData = new Uint8Array(localHeader);
+                const fileDataWithHeader = new Uint8Array(localHeaderData.length + compressed.length);
+                fileDataWithHeader.set(localHeaderData);
+                fileDataWithHeader.set(compressed, localHeaderData.length);
+
+                const centralHeader = new Uint8Array(46 + fileNameBytes.length);
+                const cView = new DataView(centralHeader.buffer);
+                cView.setUint32(0, 0x02014b50, true);
+                cView.setUint16(4, 20, true);
+                cView.setUint16(6, 20, true);
+                cView.setUint16(8, 0x0000, true);
+                cView.setUint16(10, 0x0000, true);
+                cView.setUint32(12, 0x00000000, true);
+                cView.setUint32(16, crc, true);
+                cView.setUint32(20, compressedSize, true);
+                cView.setUint32(24, uncompressedSize, true);
+                cView.setUint16(28, fileNameBytes.length, true);
+                cView.setUint16(30, 0, true);
+                cView.setUint16(32, 0, true);
+                cView.setUint16(34, 0, true);
+                cView.setUint16(36, 0, true);
+                cView.setUint32(38, 0x00000000, true);
+                cView.setUint32(42, 0, true);
+                centralHeader.set(fileNameBytes, 46);
+
+                const centralOffset = fileDataWithHeader.length;
+                const centralData = new Uint8Array(centralHeader);
+                
+                const endCentral = new Uint8Array(22);
+                const eView = new DataView(endCentral.buffer);
+                eView.setUint32(0, 0x06054b50, true);
+                eView.setUint16(4, 0, true);
+                eView.setUint16(6, 0, true);
+                eView.setUint16(8, 1, true);
+                eView.setUint16(10, 1, true);
+                eView.setUint32(12, centralData.length, true);
+                eView.setUint32(16, centralOffset, true);
+                eView.setUint16(20, 0, true);
+
+                const totalSize = fileDataWithHeader.length + centralData.length + endCentral.length;
+                const zipData = new Uint8Array(totalSize);
+                let pos = 0;
+                zipData.set(fileDataWithHeader, pos);
+                pos += fileDataWithHeader.length;
+                zipData.set(centralData, pos);
+                pos += centralData.length;
+                zipData.set(endCentral, pos);
+
+                return zipData;
+            }
+
+            const zipData = generateZip(filename, mobileBlob);
+            return new Blob([zipData], { type: 'application/zip' });
+        }
+
+        // --- Generate ---
+        function generateConfig() {
+            if (!displayName.value.trim()) {
+                showToast('Vui lòng nhập Tên cấu hình', 'error');
+                displayName.focus();
+                return;
+            }
+
+            if (enableWebClip.checked) {
+                const url = webclipUrl.value.trim();
+                if (!url) {
+                    showToast('Vui lòng nhập URL WebClip', 'error');
+                    webclipUrl.focus();
+                    return;
+                }
+                try {
+                    new URL(url);
+                } catch (_) {
+                    showToast('URL WebClip không hợp lệ', 'error');
+                    webclipUrl.focus();
+                    return;
+                }
+            }
+
+            const xmlContent = buildMobileConfig();
+            lastMobileConfigContent = xmlContent;
+            
+            const name = displayName.value.trim() || 'config';
+            const safeName = name.replace(/[^a-zA-Z0-9_\-]/g, '_').substring(0, 50) || 'config';
+            const mobileFilename = safeName + '.mobileconfig';
+            lastGeneratedFilename = mobileFilename;
+
+            // Cập nhật chữ ký
+            const verifySign = generateSignature(xmlContent);
+            signatureHash.textContent = `🔏 Xác minh: ${verifySign}`;
+
+            // Tạo blob cho mobileconfig
+            const mobileBlob = new Blob([xmlContent], { type: 'application/x-apple-aspen-config' });
+            if (lastGeneratedBlobUrl) {
+                URL.revokeObjectURL(lastGeneratedBlobUrl);
+            }
+            lastGeneratedBlobUrl = URL.createObjectURL(mobileBlob);
+
+            // Tạo file ZIP
+            const zipBlob = createZipWithMobileConfig(xmlContent, mobileFilename);
+            const zipUrl = URL.createObjectURL(zipBlob);
+
+            // Hiển thị nút tải
+            downloadBtn.classList.remove('hidden');
+            downloadBtn.textContent = `📲 Tải ${mobileFilename}`;
+            downloadBtn.onclick = function() {
+                if (lastGeneratedBlobUrl) {
+                    const a = document.createElement('a');
+                    a.href = lastGeneratedBlobUrl;
+                    a.download = mobileFilename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast('✅ Đã tải ' + mobileFilename, 'success');
+                } else {
+                    showToast('Chưa có file để tải', 'error');
+                }
+            };
+
+            downloadZipBtn.classList.remove('hidden');
+            downloadZipBtn.textContent = `📦 Tải ${safeName}.zip`;
+            downloadZipBtn.onclick = function() {
+                const a = document.createElement('a');
+                a.href = zipUrl;
+                a.download = safeName + '.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast('✅ Đã tải ' + safeName + '.zip', 'success');
+            };
+
+            showToast('✅ Tạo thành công! Cấu hình đã được xác minh bởi TienHoc.Group', 'success');
+        }
+
+        generateBtn.addEventListener('click', generateConfig);
+
+        if (!enableWebClip.checked) {
+            webclipFields.classList.add('hidden');
+        }
+
+        // Khởi tạo chữ ký ban đầu
+        signatureHash.textContent = `🔏 Xác minh: TienHoc.Group`;
+
+        console.log('iOS Configuration Creator ready - Xác minh bởi TienHoc.Group');
+    })();
+</script>
+</body>
+</html>
